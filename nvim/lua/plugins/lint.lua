@@ -16,7 +16,10 @@ local configured = false
 -- add FileType to load lint on startup
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "FileType" }, {
     group = vim.api.nvim_create_augroup("User_LintInit", { clear = true }),
-    callback = function()
+    callback = function(args)
+        if vim.b[args.buf].bigfile then
+            return
+        end
         local lint = require("lint")
 
         if not configured then
@@ -29,6 +32,10 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "FileType" }, {
                 sql = { "sqlfluff" },
                 python = { "ruff" },
                 markdown = { "markdownlint" },
+                javascript = { "oxlint" },
+                javascriptreact = { "oxlint" },
+                typescript = { "oxlint" },
+                typescriptreact = { "oxlint" },
                 fish = { "fish" }, -- comes with Fish installation
             }
 

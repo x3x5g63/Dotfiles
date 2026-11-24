@@ -110,6 +110,9 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("User_TreesitterIndent", { clear = true }),
     callback = function(args)
+        if vim.b[args.buf].bigfile then
+            return
+        end
         local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
         if vim.treesitter.get_parser(args.buf, nil, { error = false }) and lang and #vim.treesitter.query.get_files(lang, "indents") > 0 then
             vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -127,6 +130,9 @@ ts_lang.register("bash", "sh")
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("User_TreesitterHighlight", { clear = true }),
     callback = function(args)
+        if vim.b[args.buf].bigfile then
+            return
+        end
         -- filetypes without an installed parser fall back to regex syntax
         pcall(vim.treesitter.start, args.buf)
     end,

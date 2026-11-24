@@ -38,7 +38,6 @@ vim.opt.smartcase = true
 vim.opt.scrolloff = 5
 vim.opt.sidescrolloff = 5
 vim.opt.jumpoptions = "stack"
-vim.opt.iskeyword:append("-")
 vim.opt.grepprg = "rg --vimgrep --no-heading"
 vim.opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
 

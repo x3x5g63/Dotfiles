@@ -10,6 +10,11 @@ vim.pack.add({
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
     -- { src = "https://github.com/rafamadriz/friendly-snippets" },
 })
+
+local ok_blink, blink_cmp = pcall(require, "blink.cmp")
+if ok_blink then
+    vim.lsp.config("*", { capabilities = blink_cmp.get_lsp_capabilities() })
+end
 vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter", "LspAttach" }, {
     pattern = "*",
     group = vim.api.nvim_create_augroup("User_BlinkCmpInit", { clear = true }),

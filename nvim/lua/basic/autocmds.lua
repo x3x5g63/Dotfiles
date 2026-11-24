@@ -8,8 +8,11 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
+local basic_group = vim.api.nvim_create_augroup("User_BasicAutocmds", { clear = true })
+
 -- don't auto comment new line
 vim.api.nvim_create_autocmd("FileType", {
+    group = basic_group,
     callback = function()
         vim.opt_local.formatoptions = vim.opt_local.formatoptions - { "c", "r", "o" }
     end,
@@ -17,6 +20,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- go to last position when opening a buffer
 vim.api.nvim_create_autocmd("BufReadPost", {
+    group = basic_group,
     callback = function()
         local mark = vim.api.nvim_buf_get_mark(0, '"')
         local lcount = vim.api.nvim_buf_line_count(0)
@@ -27,6 +31,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
+    group = basic_group,
     pattern = "markdown",
     callback = function()
         vim.opt_local.textwidth = 120
@@ -57,9 +62,9 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- Disable heavy features for files larger than 1.5MB
+-- Disable heavy features for files larger than 2MB
 local bigfile_group = vim.api.nvim_create_augroup("User_BigFile", { clear = true })
-local bigfile_size = 1024 * 1024 * 1.5
+local bigfile_size = 1024 * 1024 * 2
 
 vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
     group = bigfile_group,

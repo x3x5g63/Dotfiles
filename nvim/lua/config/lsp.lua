@@ -19,7 +19,7 @@ vim.lsp.enable({
     "marksman",
     "tombi",
     "sourcekit", -- swift
-    "oxlint",
+    "tsc",
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -120,6 +120,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         if client:supports_method("textDocument/inlayHint") then
             vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+        end
+
+        if client:supports_method("textDocument/codeLens") then
+            vim.lsp.codelens.enable(true, { bufnr = bufnr })
         end
     end,
 })

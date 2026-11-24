@@ -85,7 +85,19 @@ local function ensure_installed()
     end
 end
 
+local function has_missing_tools()
+    for _, tool in ipairs(opts.ensure_installed) do
+        if not registry.has_package(tool) or not registry.get_package(tool):is_installed() then
+            return true
+        end
+    end
+    return false
+end
+
 local function install_missing()
+    if not has_missing_tools() then
+        return
+    end
     if registry.refresh then
         registry.refresh(ensure_installed)
     else
