@@ -1,8 +1,8 @@
--- Copyright (c) 2026 x3m4g63. All rights reserved.
+-- Copyright (c) 2026 x3x5g63. All rights reserved.
 -- The source code is released under the MIT License.
 --
 --- @module 'markdown'
---- @author x3m4g63 <asang24dev@gmail.com>
+--- @author x3x5g63 <x3x5g63@gmail.com>
 --- @date 2026-11-06
 --- @description Treesitter-based markdown renderer (headings, bullets, quotes, callouts, tables, links)
 

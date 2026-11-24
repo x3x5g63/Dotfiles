@@ -1,8 +1,8 @@
--- Copyright (c) 2026 x3m4g63. All rights reserved.
+-- Copyright (c) 2026 x3x5g63. All rights reserved.
 -- The source code is released under the MIT License.
 --
 --- @module 'fileheader'
---- @author x3m4g63 <asang24dev@gmail.com>
+--- @author x3x5g63 <x3x5g63@gmail.com>
 --- @date 2026-11-12
 --- @description Automatic copyright headers and the :FileHeader command
 

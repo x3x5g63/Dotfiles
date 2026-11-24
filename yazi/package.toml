@@ -29,6 +29,6 @@ rev = "1ef5fe0"
 hash = "3e023d31f29201efdac2a6ae35fedb78"
 
 [[flavor.deps]]
-use = "x3m4g63/gruvbox"
-rev = "55ff657"
-hash = "6997d999b38acdf9e0a8b66153876253"
+use = "x3x5g63/gruvbox"
+rev = "66bfb3c"
+hash = "745209a2874cc04510034913545c0fa8"

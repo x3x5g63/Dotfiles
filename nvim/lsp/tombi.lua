@@ -1,4 +1,4 @@
--- Copyright (c) 2026 x3m4g63. All rights reserved.
+-- Copyright (c) 2026 x3x5g63. All rights reserved.
 -- SPDX-License-Identifier: MIT
 
 ---@brief
