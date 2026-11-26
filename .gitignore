@@ -1,7 +1,6 @@
 .DS_Store
 
 # API Keys - never commit
-fish/conf.d/apiKey.fish
 fish/fish_variables
 
 git/.gitconfig
@@ -11,5 +10,3 @@ yazi/flavors/
 
 tmux/plugins/
 .worktrees/
-
-hunk/state.json

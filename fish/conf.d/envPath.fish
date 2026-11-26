@@ -20,3 +20,16 @@ fish_add_path $MAVEN_HOME/bin
 fish_add_path $GRADLE_HOME/bin
 
 fish_add_path /opt/homebrew/opt/curl/bin
+
+# pnpm
+set -gx PNPM_HOME $HOME/Library/pnpm
+if test "$PATH[1]" != "$PNPM_HOME/bin"
+    set -gx PATH "$PNPM_HOME/bin" $PATH
+end
+# pnpm end
+
+# Pi
+fish_add_path "$HOME/.pi/agent/bin"
+
+# Added by Antigravity CLI installer
+set -gx PATH "$HOME/.local/bin" $PATH

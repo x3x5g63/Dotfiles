@@ -4,6 +4,7 @@
 CONFIG_MAP=(
   "tmux:$HOME/.config/tmux"
   "fish:$HOME/.config/fish"
+  "zsh:$HOME/.config/zsh"
   "nvim:$HOME/.config/nvim"
   "git/.gitconfig:$HOME/.gitconfig"
   "git/.gitignore_global:$HOME/.gitignore_global"
@@ -14,6 +15,5 @@ CONFIG_MAP=(
   "wezterm:$HOME/.config/wezterm"
   "yazi:$HOME/.config/yazi"
   "go-musicfox:$HOME/.config/go-musicfox"
-  "hunk:$HOME/.config/hunk"
   "worktrunk:$HOME/.config/worktrunk"
 )

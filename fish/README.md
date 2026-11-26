@@ -21,24 +21,15 @@ chsh -s $(which fish)
 `~/.config/fish/`
 
 ```bash
-# 将 apiKey.fish 加入.gitignore
-fish/conf.d/apiKey.fish
-# 同时新增 apiKey.fish.example文件
-```
-
-```bash
 ├── completions 		          ## functions补全提示
 │ ├── dev.fish 		            ## dev: 补全现有 tmux session 名
 │ ├── wt.fish 		            ## worktrunk 官方补全
-│ ├── docker.fish 		          ## docker 官方补全
-│ ├── kubectl.fish 		          ## kubectl 官方补全
 │ ├── mole.fish / mo.fish 	    ## mole 补全(mo 为别名)
-│ ├── orbctl.fish 		          ## orbstack(orb) 官方补全
 │ ├── proxy.fish
 │ └── tool.fish
 ├── conf.d
 │ ├── envPath.fish 		        ## env path相关
-│ ├── apiKey.fish.example 		## deepseek api等
+│ ├── apiKey.fish 		        ## 从 ~/.config/api_keys.env 加载共享密钥
 │ └── lastPwd.fish 		        ## 上一次目录
 ├── functions
 │ ├── dev.fish 		            ## dev tmux: 新建/进入左右 2-pane session
@@ -78,7 +69,7 @@ fish/conf.d/apiKey.fish
 
 ### config.fish
 
-**主配置文件**
+主配置文件
 
 - 存放基础设置 , 如隐藏启动欢迎语 `set -g fish_greeting ""`
 - abbr & aliases
@@ -182,3 +173,7 @@ set -gx XDG_CONFIG_HOME "$HOME/.config"
 # 自定义 STARSHIP_CONFIG
 set -gx STARSHIP_CONFIG "$HOME/.config/starship/starship.toml"
 ```
+
+- apiKey.fish
+
+从 `~/.config/api_keys.env`（`chmod 600`、`KEY="value"` 格式）动态读取并导出环境变量，与 Zsh（`zsh/env.zsh`）共用同一份密钥文件，避免重复维护或误提交到 Git。
