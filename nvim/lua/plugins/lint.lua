@@ -11,6 +11,31 @@ vim.pack.add({
 })
 
 local configured = false
+local config_dir = vim.fn.stdpath("config")
+
+-- 各 Linter 的项目配置文件查找列表与 nvim 全局回退参数
+local fallback_configs = {
+    markdownlint = {
+        files = { ".markdownlint.json", ".markdownlint.jsonc", ".markdownlint.yaml", ".markdownlint.yml" },
+        args = { "--stdin", "--config", vim.fs.joinpath(config_dir, ".markdownlint.json") },
+    },
+    selene = {
+        files = { "selene.toml" },
+        args = { "--display-style", "json", "--config", vim.fs.joinpath(config_dir, "selene.toml"), "-" },
+    },
+    yamllint = {
+        files = { ".yamllint", ".yamllint.yaml", ".yamllint.yml" },
+        args = { "--format", "parsable", "-c", vim.fs.joinpath(config_dir, ".yamllint"), "-" },
+    },
+    oxlint = {
+        files = { ".oxlintrc.json" },
+        args = { "--format", "github", "-c", vim.fs.joinpath(config_dir, ".oxlintrc.json") },
+    },
+    golangcilint = {
+        files = { ".golangci.yml", ".golangci.yaml", ".golangci.toml", ".golangci.json" },
+        insert = { "-c", vim.fs.joinpath(config_dir, ".golangci.yml") },
+    },
+}
 
 -- BufReadPost fires before filetype detection on startup (ft is empty)
 -- add FileType to load lint on startup
@@ -45,24 +70,29 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "FileType" }, {
                 "--dialect=mysql",
                 "-",
             }
-            -- markdownlint 是按 linter 进程的 cwd 查找配置文件，因此需要显式传 '--config'
-            -- 指向nvim 配置目录下的 .markdownlint.json
-            lint.linters.markdownlint.args = {
-                "--stdin",
-                "--config",
-                vim.fs.joinpath(vim.fn.stdpath("config"), ".markdownlint.json"),
-            }
-            -- selene 也只从进程 cwd 查找 selene.toml，显式指定配置路径
-            lint.linters.selene.args = {
-                "--display-style",
-                "json",
-                "--config",
-                vim.fs.joinpath(vim.fn.stdpath("config"), "selene.toml"),
-                "-",
-            }
             configured = true
         end
 
-        lint.try_lint()
+        lint.try_lint(nil, {
+            wrap_linter = function(linter)
+                local spec = fallback_configs[linter.name]
+                if not spec then
+                    return linter
+                end
+                local found = vim.fs.find(spec.files, {
+                    upward = true,
+                    path = vim.fn.expand("%:p:h"),
+                })[1]
+                if not found then
+                    if spec.args then
+                        linter.args = spec.args
+                    elseif spec.insert and type(linter.args) == "table" then
+                        table.insert(linter.args, 2, spec.insert[1])
+                        table.insert(linter.args, 3, spec.insert[2])
+                    end
+                end
+                return linter
+            end,
+        })
     end,
 })

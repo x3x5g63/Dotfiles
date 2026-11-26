@@ -39,6 +39,50 @@ conform.setup({
         fish = { "fish_indent" }, -- comes with Fish installation
         ["_"] = { "trim_whitespace" },
     },
+    formatters = {
+        oxfmt = {
+            prepend_args = function(_, ctx)
+                local found = vim.fs.find({
+                    ".oxfmtrc.json",
+                    ".oxfmtrc.jsonc",
+                    "oxfmt.config.ts",
+                    "vite.config.ts",
+                    "vite.config.js",
+                }, {
+                    upward = true,
+                    path = ctx.dirname,
+                })[1]
+                if not found then
+                    return { "-c", vim.fs.joinpath(vim.fn.stdpath("config"), ".oxfmtrc.json") }
+                end
+                return {}
+            end,
+        },
+        stylua = {
+            prepend_args = function(_, ctx)
+                local found = vim.fs.find({ "stylua.toml", ".stylua.toml" }, {
+                    upward = true,
+                    path = ctx.dirname,
+                })[1]
+                if not found then
+                    return { "--config-path", vim.fs.joinpath(vim.fn.stdpath("config"), "stylua.toml") }
+                end
+                return {}
+            end,
+        },
+        yamlfmt = {
+            prepend_args = function(_, ctx)
+                local found = vim.fs.find({ ".yamlfmt", "yamlfmt.yml", "yamlfmt.yaml", ".yamlfmt.yaml" }, {
+                    upward = true,
+                    path = ctx.dirname,
+                })[1]
+                if not found then
+                    return { "-conf", vim.fs.joinpath(vim.fn.stdpath("config"), ".yamlfmt") }
+                end
+                return {}
+            end,
+        },
+    },
     default_format_opts = {
         lsp_format = "fallback",
     },

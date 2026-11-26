@@ -46,16 +46,24 @@ Plugins and LSPs are not the only dependencies. Install the editor-level tools f
 | `golangci-lint`       | `brew install golangci-lint`       | Go linter (`nvim-lint`)                    |
 | `lua-language-server` | `brew install lua-language-server` | Lua LSP (intentionally not Mason-managed)  |
 | `rust-analyzer`       | `brew install rust-analyzer`       | Rust LSP (intentionally not Mason-managed) |
+| `oxfmt`               | `brew install oxfmt`               | JS/TS/JSON/MD/HTML/CSS formatter           |
+| `oxlint`              | `brew install oxlint`              | JS/TS linter (`nvim-lint`)                 |
+| `stylua`              | `brew install stylua`              | Lua formatter (`conform.nvim`)             |
+| `selene`              | `brew install selene`              | Lua linter (`nvim-lint`)                   |
+| `yamlfmt`             | `brew install yamlfmt`             | YAML formatter (`conform.nvim`)            |
+| `yamllint`            | `brew install yamllint`            | YAML linter (`nvim-lint`)                  |
 | `node`                | `brew install node`                | Mason-installed npm-based servers          |
 | `python`              | `brew install python`              | Python tooling                             |
 | `fish`                | `brew install fish`                | `fish_indent` and the `fish` linter        |
 | Xcode CLI tools       | `xcode-select --install`           | sourcekit-lsp on macOS                     |
 
-Go helper binaries used by `lua/go/`:
+Go helper binaries and formatters (`lua/go/` and `conform.nvim`):
 
 ```bash
 go install github.com/fatih/gomodifytags@latest
 go install go.uber.org/mock/mockgen@latest
+go install golang.org/x/tools/cmd/goimports@latest
+go install mvdan.cc/gofumpt@latest
 ```
 
 Rust components for formatting and diagnostics:
@@ -64,9 +72,8 @@ Rust components for formatting and diagnostics:
 rustup component add rustfmt clippy
 ```
 
-Everything else is managed by Mason (`:Mason`): yaml-language-server, json-lsp, bash-language-server, fish-lsp, sqls, marksman, pyright, stylua, goimports,
-gofumpt, oxfmt, sqlfmt, ruff, shfmt, yamlfmt, tombi, oxlint, selene, shellcheck, yamllint, jsonlint, sqlfluff, markdownlint, and delve. `delve` is installed but
-no DAP plugin or debug adapter is configured.
+Everything else is managed by Mason (`:Mason`): yaml-language-server, json-lsp, bash-language-server, fish-lsp, sqls, marksman, pyright, sqlfmt, ruff, shfmt,
+tombi, shellcheck, sqlfluff, markdownlint, jsonlint, and delve. `delve` is installed but no DAP plugin or debug adapter is configured.
 
 ### Health checks
 

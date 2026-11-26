@@ -23,11 +23,28 @@ local opts = {
 
         --[[
             use brew install
-            "lua-language-server", -- Lua LSP lua_ls
-            "gopls", -- Go LSP
-            "golangci-lint", -- Go
-            "rust-analyzer", -- Rust LSP
+            Lua Lsp(lua_ls): lua-language-server
+            Go Lsp: gopls
+            Go lint: golangci-lint
+            Rust Lsp: rust-analyzer
         ]]
+
+        --[[
+            use go install to gopath
+            Golang: goimports
+            Golang: gofumpt
+        ]]
+
+        --[[ for ai agent to use lint and format cli: use brew install
+            Lua Formatters:                 stylua
+            yaml Formatters:                yamlfmt
+            TypeScript & Json Formatters:   oxfmt
+
+            Lua Lint:               selene
+            Yaml Lint:              yamllint
+            TypeScript Lint:        oxlint
+        ]]
+
         "yaml-language-server", -- YAML LSP yamlls
         "json-lsp", -- JSON LSP  jsonls
         "bash-language-server", -- Bash LSP bashls
@@ -37,22 +54,14 @@ local opts = {
         "pyright", -- Python LSP
 
         -- Formatters (for conform.nvim and general use)
-        "stylua", -- Lua
-        "goimports", --Golang
-        "gofumpt", --Golang
-        "oxfmt", -- TypeScript
-        "sqlfmt", -- 'Sql
+        "sqlfmt", -- Sql
         "ruff", -- Python
         "shfmt", -- Shell
-        "yamlfmt", -- YAML
-        "tombi", -- Formatters & LSP
+        "tombi", -- toml Formatters & LSP
 
         -- -- Linters
-        "oxlint", -- TypeScript
-        "selene", -- Lua
-        "shellcheck", -- Shell
-        "yamllint", -- YAML
         "jsonlint", -- JSON
+        "shellcheck", -- Shell
         "sqlfluff", -- SQL
         "markdownlint", -- Markdown
 

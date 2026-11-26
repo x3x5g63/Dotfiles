@@ -7,6 +7,7 @@ local function keymap(mode, lhs, rhs, desc)
 end
 
 keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", "[Basic]: clear search highlight")
+keymap("n", "wq", "<cmd>wq<CR>", "[Basic]: quit in normal mode")
 
 keymap("i", "<S-Tab>", "<C-d>", "[Basic]: Outdent code in insert mode")
 
