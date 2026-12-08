@@ -8,19 +8,25 @@
 # 同名 session 已存在时不重建, 直接进入。
 # 分割 pane 按 pane id 定位(-P -F '#{pane_id}'), 不写死 index:
 # tmux.conf 设了 base-index/pane-base-index = 1, 索引不从 0 开始。
+#
+# dev config [go|ts|js|lua|yaml|md|all] ... — 将全局 Linter / Formatter 配置复制到当前项目根目录
 
-function dev --description 'dev 子命令入口 (目前仅 tmux)'
+function dev --description 'dev 子命令入口 (tmux, config)'
     if test (count $argv) -lt 1
         echo "Usage: dev tmux [session-name]"
+        echo "       dev config [go|ts|js|lua|yaml|md|all] ..."
         return 1
     end
 
     switch $argv[1]
         case tmux
             __dev_tmux $argv[2..-1]
+        case config
+            __dev_config $argv[2..-1]
         case '*'
             echo "Unknown subcommand: $argv[1]"
             echo "Usage: dev tmux [session-name]"
+            echo "       dev config [go|ts|js|lua|yaml|md|all] ..."
             return 1
     end
 end
@@ -101,4 +107,37 @@ function __dev_sanitize_session_name --description 'sanitize tmux session name'
     set name (string replace -a ':' '-' -- "$name")
     set name (string replace -r -a '\s' '-' -- "$name")
     echo $name
+end
+
+function __dev_config --description 'Copy linter/formatter config templates to current directory'
+    if test (count $argv) -eq 0
+        echo "Usage: dev config [go|ts|js|lua|yaml|md|all] ..."
+        return 1
+    end
+    set -l cfg_dir "$HOME/Documents/Dotfiles/nvim"
+    for lang in $argv
+        switch $lang
+            case go
+                command cp -i "$cfg_dir/.golangci.yml" "$cfg_dir/.editorconfig" .
+                echo "✓ Copied .golangci.yml & .editorconfig"
+            case ts js
+                command cp -i "$cfg_dir/.oxfmtrc.json" "$cfg_dir/.oxlintrc.json" .
+                echo "✓ Copied .oxfmtrc.json & .oxlintrc.json"
+            case lua
+                command cp -i "$cfg_dir/stylua.toml" "$cfg_dir/selene.toml" "$cfg_dir/.luarc.json" .
+                echo "✓ Copied stylua.toml, selene.toml & .luarc.json"
+            case yaml yml
+                command cp -i "$cfg_dir/.yamlfmt" "$cfg_dir/.yamllint" .
+                echo "✓ Copied .yamlfmt & .yamllint"
+            case md markdown
+                command cp -i "$cfg_dir/.markdownlint.json" .
+                echo "✓ Copied .markdownlint.json"
+            case all
+                command cp -i "$cfg_dir/.golangci.yml" "$cfg_dir/.oxfmtrc.json" "$cfg_dir/.oxlintrc.json" "$cfg_dir/stylua.toml" "$cfg_dir/selene.toml" "$cfg_dir/.luarc.json" "$cfg_dir/.yamlfmt" "$cfg_dir/.yamllint" "$cfg_dir/.markdownlint.json" .
+                echo "✓ Copied all linter/formatter configs"
+            case '*'
+                echo "Unknown target: '$lang' (supported: go, ts, js, lua, yaml, md, all)"
+                return 1
+        end
+    end
 end
