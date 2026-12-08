@@ -3,12 +3,12 @@ tap "go-musicfox/go-musicfox", "https://github.com/go-musicfox/homebrew-go-music
 brew "automake"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# C library of Git core methods that is re-entrant and linkable
-brew "libgit2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
+# C library of Git core methods that is re-entrant and linkable
+brew "libgit2"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -33,8 +33,6 @@ brew "golangci-lint"
 brew "gopls"
 # User-friendly cURL replacement (command-line HTTP client)
 brew "httpie"
-# Review-first terminal diff viewer for agent-authored changesets
-brew "hunk"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
@@ -71,6 +69,10 @@ brew "node"
 brew "nowplaying-cli"
 # OpenBSD freely-licensed SSH connectivity tools
 brew "openssh"
+# High-performance formatting tool for JavaScript and TypeScript
+brew "oxfmt"
+# High-performance linter for JavaScript and TypeScript written in Rust
+brew "oxlint"
 # Paste PNG into files
 brew "pngpaste"
 # PDF rendering library (based on the xpdf-3.0 code base)
@@ -85,10 +87,14 @@ brew "rlwrap"
 brew "rsync"
 # Experimental Rust compiler front-end for IDEs
 brew "rust-analyzer"
+# Blazing-fast modern Lua linter
+brew "selene"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
 # Cross-shell prompt for astronauts
 brew "starship"
+# Opinionated Lua code formatter
+brew "stylua"
 # Terminal multiplexer
 brew "tmux"
 # Display directories as trees (with optional color/HTML output)
@@ -103,31 +109,40 @@ brew "vim"
 brew "wget"
 # CLI for Git worktree management, designed for parallel AI agent workflows
 brew "worktrunk"
+# Extensible command-line tool to format YAML files
+brew "yamlfmt"
+# Linter for YAML files
+brew "yamllint"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
+# Programming language designed for robustness, optimality, and clarity
+brew "zig"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
 # go-musicfox是musicfox的重写版，使用Go编写的网易云音乐命令行程序。
 brew "go-musicfox/go-musicfox/go-musicfox", trusted: true
 # Application uninstaller
 cask "appcleaner"
-# Open source IDE for exploring and testing APIs
-cask "bruno"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# Monospaced San Francisco typeface for code and terminals
 cask "font-sf-mono"
+# San Francisco system typeface for Apple platforms
 cask "font-sf-pro"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Replacement for Docker Desktop
-cask "orbstack"
+# Open-source software for live streaming and screen recording
+cask "obs"
 # Snip or pin screenshots
 cask "snipaste"
-# Native database client for many database types
-cask "tablepro"
 # Multimedia player
 cask "vlc"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
@@ -140,10 +155,8 @@ go "mvdan.cc/gofumpt"
 go "golang.org/x/tools/cmd/goimports"
 go "github.com/fatih/gomodifytags"
 go "golang.org/x/tools/cmd/gorename"
-go "github.com/cweill/gotests/gotests"
 go "gotest.tools/gotestsum"
 go "github.com/koron/iferr"
-go "github.com/josharian/impl"
 go "github.com/tmc/json-to-struct"
 go "olexsmir.xyz/json2go/cmd/json2go"
 go "go.uber.org/mock/mockgen"
