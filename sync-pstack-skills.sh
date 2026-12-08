@@ -13,7 +13,6 @@ SKILLS=(
   architect
   how
   why
-  correct
   sharpen
 )
 

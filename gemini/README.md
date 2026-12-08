@@ -17,7 +17,6 @@ gemini/
     ├── architect/          # 编码前接口、类型与模块边界设计（来自 cursor/plugins pstack）
     ├── how/                # 子系统架构与运行时数据流梳理（来自 cursor/plugins pstack）
     ├── why/                # 基于 Git 历史追溯设计动机与取舍（来自 cursor/plugins pstack）
-    ├── correct/            # 用类型/Lint/测试固化纠错，防止重复犯错（来自 cursor/plugins pstack）
     └── sharpen/            # 收窄并深化任务目标与验证标准（来自 cursor/plugins pstack）
 ```
 
@@ -47,7 +46,7 @@ done
 
 ## 上游 Skill 同步（`pstack`）
 
-`reframe`、`architect`、`how`、`why`、`correct`、`sharpen` 同步自
+`reframe`、`architect`、`how`、`why`、`sharpen` 同步自
 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)，本地通过仓库根目录的 [sync-pstack-skills.sh](../sync-pstack-skills.sh) 管理：
 
 - **上游缓存**：`~/.cache/cursor-plugins`（使用 `git sparse-checkout` 仅检出 `pstack/`）
@@ -55,7 +54,7 @@ done
   ```bash
     $HOME/Documents/Dotfiles/sync-pstack-skills.sh
   ```
-- **定时巡检**：已配置 Antigravity Automation **`Weekly pstack Skills Sync`**（每周一 09:00 ），自动检查上游上述 6
+- **定时巡检**：已配置 Antigravity Automation **`Weekly pstack Skills Sync`**（每周一 09:00 ），自动检查上游上述 5
   个目录是否有新提交，有更新时自动运行同步脚本并汇报变更。
 
 ## 常用工作流搭配速查
@@ -63,4 +62,4 @@ done
 - **需求模糊 / 跨领域问题**：`reframe` → `/grill-me` → `sharpen`
 - **接手陌生代码 / 重构前调研**：`how` + `why` → `/plan`
 - **复杂功能 / 跨模块改造**：`architect` → `/plan`（或 `/boost`、`/teamwork`）
-- **Agent 反复犯同类错误**：`correct` + `/learn`
+- **Agent 反复犯同类错误**：`/learn`
