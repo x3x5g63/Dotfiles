@@ -1,7 +1,7 @@
 # font
 font-family                 = RecMonoCasual Nerd Font Mono
 font-family                 = Source Han Sans SC VF
-font-size                   = 20
+font-size                   = 19
 font-feature                = -calt, -liga, -dlig
 window-inherit-font-size    = true
 adjust-cell-height          = 5%
