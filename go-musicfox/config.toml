@@ -23,7 +23,6 @@ animation = "sequence"
 # 是否停用启动页动画以减少动态效果
 reducedMotion = false
 
-
 # 主界面与核心功能配置
 [main]
 # altScreen 显示模式
@@ -36,6 +35,32 @@ debug = false
 frameRate = 5
 locale = "zh"
 
+# 独立播放页，可通过快捷键进入或闲置后自动进入，使用「收起」返回原菜单
+[main.playbackPage]
+# 是否启用播放页（关闭后手动和自动入口均不可用）
+enable = true
+# 无键鼠操作后自动进入的等待秒数；小于等于 0 时禁用自动进入，仍可使用快捷键
+idleSeconds = 60
+# 以下显示开关仅影响播放页，不受主菜单对应开关影响
+# 封面、歌词和频谱复用现有渲染样式设置
+# 是否显示歌名、歌手和专辑
+showSongInfo = true
+# 是否显示播放状态和模式
+showPlaybackStatus = true
+# 是否在终端支持时显示专辑封面
+showCover = true
+# 是否显示歌词及已开启的翻译
+showLyrics = true
+# 是否在播放引擎提供 PCM 音频时显示频谱
+showSpectrum = true
+# 是否显示播放进度和时间
+showProgress = true
+# 是否独立使用封面取色渲染播放页强调色，不改变全局主题
+coverColors = false
+# 是否强调当前歌词及逐字进度，并显示前后文和时间轴倒计时
+lyricStage = true
+# 是否根据 PCM 音频能量绘制封面呼吸效果，需要开启 showCover 且引擎支持 PCM
+energyBreathing = true
 
 # 桌面通知相关设置
 [main.notification]
@@ -81,6 +106,10 @@ spinFPS = 30
 # 旋转一圈的时长（秒，取值范围 1-30，默认 6）
 # 时长和帧率挂钩：60fps*6s=360帧，30fps*6s=180帧，30fps*12s=360帧
 spinDuration = 6
+# 是否允许在 tmux 内经 DCS 透传绘制封面，默认关闭，需要时手动开启
+# 开启后仅显示静态封面，并自动缩图、限流；写入缓慢时暂停传输后重试
+# 不使用 tmux 时，此设置不影响封面显示与旋转
+tmuxPassthrough = false
 
 # 桌面歌词设置（目前仅支持 macOS）
 [main.lyric.desktopLyrics]
@@ -147,7 +176,6 @@ port = 9876
 # 网易云音乐的登录 Cookie
 neteaseCookie = ""
 
-
 # 实时频谱显示（目前仅支持 osx, beep 播放引擎）
 # 调高 main.frameRate 更丝滑
 [main.visualizer]
@@ -159,7 +187,7 @@ maxHeight = 8
 #   oscilloscope(示波器), vectorscope(向量示波器), spectrogram(滚动频谱图)
 style = "oscilloscope"
 # 声道模式：dual(左右声道分开显示，默认) / mono(左右声道合并显示)
-channelMode = "mono"
+channelMode = "dual"
 # bar / mirror_bar 样式字符（仅使用首个 Unicode 字符）
 barHalfBlock = "▌"
 barFullBlock = "█"
@@ -216,6 +244,14 @@ waves = false
 # 视觉超调百分比（0=关，典型值10-30）
 overshoot = 0
 
+# 终端窗口标题（OSC 2）
+# 需终端支持；tmux 下需开启 set-titles on 才会传递到外层终端
+[main.windowTitle]
+# 是否同步窗口标题：启动页显示 idle，播放时显示「歌名 - 歌手」
+enable = true
+# 启动页与未播放歌曲时显示的标题
+idle = "musicfox"
+
 # 主题设置
 [theme]
 # 是否在界面顶部显示标题
@@ -231,7 +267,7 @@ centerEverything = false
 # 主题颜色
 # 随机
 # primaryColor = "random"
-primaryColor = "#ea403f" # 经典网易云音乐红
+primaryColor = "#ea403f"  # 经典网易云音乐红
 # 活跃主题名称（对应主题文件中的 name 字段，默认 "Default"）
 # 主题文件存放于 embed/themes/（内置）和 ~/.config/go-musicfox/themes/（用户自定义）
 activeTheme = "Transparent"
@@ -242,6 +278,7 @@ statusBar = false
 # 无障碍模式：高对比度主题 + 强调样式
 # 关闭时仍会依据终端 NO_COLOR/ACCESSIBLE 环境变量自动探测
 accessibleMode = false
+symbolPreset = "nerd-font"
 
 # 进度条字符样式配置
 [theme.progress]
@@ -258,7 +295,6 @@ emptyChar = "·"
 emptyCharWhenFirst = "·"
 emptyCharWhenLast = "·"
 firstEmptyChar = "·"
-
 
 # 下载、缓存等文件存储相关配置
 [storage]
@@ -288,7 +324,6 @@ musicDir = "music_cache"
 # 0 为不使用缓存，-1 为不限制
 limit = 0
 
-
 # 播放器引擎与行为配置
 [player]
 # 播放引擎，可选: "beep", "mpd", "mpv", "osx", "win_media", "auto"（根据系统自动选择）
@@ -311,6 +346,11 @@ mouseVolumeStep = 1
 # MP3解码器，可选: "go-mp3", "minimp3"
 # "minimp3" CPU占用更低，但稳定性可能稍逊于 "go-mp3"
 mp3Decoder = "go-mp3"
+# 无缝播放（仅 beep 引擎），默认关闭；MP3 使用 go-mp3 时会裁剪编码器延迟和尾部填充
+# minimp3 仅支持连续流切换，不处理 MP3 编码器延迟和尾部填充
+gapless = false
+# 开始预加载下一首时，当前歌曲的剩余秒数
+gaplessPreloadSeconds = 15
 
 # `mpd` 引擎专属配置，需要安装mpd
 [player.mpd]
@@ -332,7 +372,6 @@ autoStart = true
 [player.mpv]
 # mpv 可执行文件的路径，如果为空，则在系统 PATH 中查找
 bin = "mpv"
-
 
 # `dlna` 引擎专属配置
 [player.dlna]
@@ -356,7 +395,6 @@ offset = 0
 # 可选: "listLoop", "order", "singleLoop", "random"（无视offset）, "intelligent"（心动）, "last"（上次退出时的模式）
 mode = "last"
 
-
 # UNM (Unlock NetEase Music) 相关配置，用于解锁灰色或无版权歌曲
 [unm]
 # 是否启用 UNM 功能
@@ -377,9 +415,9 @@ skipInvalidTracks = false
 # unm代理URL，"http://127.0.0.1:8080"，配置后会禁用内置的unm
 proxyURL = ""
 
-
 # 播放状态上报配置
 [reporter]
+
 # 是否将播放状态上报回网易云音乐（“听歌排行”）
 # 注意：可能存在风控风险
 [reporter.netease]
@@ -400,7 +438,6 @@ onlyFirstArtist = false
 # 是否跳过电台节目的上报
 skipDjRadio = false
 
-
 # 快捷键绑定配置
 [keybindings]
 # 是否使用应用内置的默认快捷键作为基础
@@ -419,8 +456,8 @@ useDefaultKeyBindings = true
 help = ["?", "？"]
 pageUp = ["ctrl+u", "pgup"]
 pageDown = ["ctrl+d", "pgdown"]
-playOrToggle = ["space"]        # 空格
-toggle = []                     # 空数组表示取消此功能的快捷键
+playOrToggle = ["space"]  # 空格
+toggle = []  # 空数组表示取消此功能的快捷键
 previous = ["[", "【"]
 next = ["]", "】"]
 backwardFiveSec = ["X"]
@@ -434,7 +471,6 @@ intelligence = ["P"]
 clearSongCache = ["u", "U"]
 logout = ["W"]
 curPlaylist = ["c", "C"]
-
 
 # 自定义分享模板
 # 格式: "名称" = "模板字符串"
