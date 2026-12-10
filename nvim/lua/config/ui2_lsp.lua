@@ -84,7 +84,7 @@ local function fit_width()
     end
 
     if width ~= api.nvim_win_get_width(win) then
-        api.nvim_win_set_width(win, width)
+        api.nvim_win_resize(win, width, -1)
         if api.nvim__redraw then
             api.nvim__redraw({ win = win, flush = true })
         end

@@ -17,7 +17,7 @@ require("spectre").setup({
     -- (默认false),在右侧打开
     open_cmd = function()
         vim.cmd("vnew")
-        vim.api.nvim_win_set_width(0, 60)
+        vim.api.nvim_win_resize(0, 60, -1)
         vim.opt_local.winfixwidth = true
     end,
     color_devicons = true,

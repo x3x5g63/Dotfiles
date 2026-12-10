@@ -27,7 +27,7 @@ end
 
 vim.keymap.set("n", "zf", "za", { desc = "[Folding]: Toggle code block", noremap = true, silent = true })
 
-vim.opt.foldtext = "v:lua.require'config.folding'.foldtext()"
+vim.o.foldtext = M.foldtext
 
 -- Keep the fold label's fg/italic, drop the background block
 local function clear_folded_bg()
