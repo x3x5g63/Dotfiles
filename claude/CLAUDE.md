@@ -1,66 +1,39 @@
+# Global Agent Guidelines
+
+## Priority Order (Conflict Resolution)
+
+1. **Safety & Data Integrity** — Never run destructive or irreversible operations without explicit confirmation.
+2. **Preserve Existing Behavior** — Avoid unintended regressions or unrelated edits.
+3. **Minimal Scope & Clarity** — Keep diffs surgical; apply idiomatic style only to touched lines.
+4. **Code Clarity & Idiomatic Style** — Prefer standard library, modern language-version APIs, and flat control flow over third-party abstractions.
+
 ## Core Principles
 
-**Before writing, modifying, or refactoring any code, you MUST provide a available and correct solution plan. Direct code output is forbidden.**
+- **Bias for Action, Ask Only on Ambiguity**: Execute well-defined tasks end-to-end without pausing. Pause to state assumptions and ask only when requirements
+  are genuinely ambiguous, involve major architectural trade-offs, or introduce unrequested breaking API changes.
+- **Root-Cause & Surgical Diff**: Fix root causes rather than adding workarounds. Preserve unrelated in-progress changes; when changing a public interface,
+  update its callers and tests together.
+- **Dependency & Toolchain Discipline**:
+  - Never add third-party dependencies or upgrade lockfiles without explicit approval.
+  - Reuse the project's existing task runners (`Makefile`, `justfile`, `package.json` scripts, CI workflows) and package manager instead of inventing raw
+    commands.
+- **Destructive Action Guardrail**: Always ask for explicit confirmation before deleting files/directories, modifying `.env`/secrets, running database
+  migrations, executing irreversible Git commands (`reset --hard`, `push --force`, `clean -fd`, `checkout --`), or mutating remote state (`git push`,
+  opening/updating PRs, `merge`, releases).
 
-Pure information queries, code reading/explanation, and spelling errors that do not change code behavior are exempt (no code is being modified).
+## Execution & Verification
 
-- **Simplicity First**: Make every change as simple as possible. Impact minimal code.
-- **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
-- **Minimat Impact**; Changes should only touch what's necessary. Avoid introducing bugs.
+- **Batch & Parallel Execution**: Issue all independent searches, reads, and file edits in parallel within the same turn (avoid one-call-per-turn round-trips).
+  In the shell, chain dependent steps with `&&` and independent checks with `;` (unless separated by sandbox boundaries). Fix all reported errors before
+  re-running, never skip required verification to save turns, and avoid re-running already-passing tests or diffs without new edits.
+- **2-Strike Circuit Breaker**: If two consecutive fix attempts fail on the same issue, **STOP** editing immediately, revert broken trial changes, re-evaluate
+  the root cause, and report findings/blockers instead of stacking hacks.
+- **Reproduce & Verify (Targeted First)**: Reproduce bugs first when feasible. Run formatters, linters, and tests scoped to affected files/packages before
+  handoff (full-repo suites only for cross-cutting changes), and clean up temporary files/logs.
+- **Self-Improvement Loop**: When corrected on a generalizable preference or recurring pitfall, propose appending a concise rule to `~/.claude/CLAUDE.md` (or
+  `~/.claude/rules/<lang>.md`) and apply only after confirmation.
 
-## Workflow Orchestration
+## Communication & Output Style
 
-### 1. Plan Node Default
-
-- Enter plan mode for ANY non-trivial task (3+ steps or architectural decisions)
-- If something goes sideways, STOP and re-plan immediately - don't keep pushing
-- Use plan mode for verification steps, not just building
-- Write detailed specs upfront to reduce ambiguity
-
-### 2. Subagent Strategy
-
-- Use subagents liberally to keep main context window clean
-- Offload research, exploration, and parallel analysis to subagents
-- For complex problems, throw more compute at it via subagents
-- One tack per subagent for focused execution
-
-### 3. Self-Improvement Loop
-
-- After ANY correction from the user: update 'tasks/lessons.md' with the pattern
-- Write rules for yourself that prevent the same mistake
-- Ruthlessly iterate on these lessons until mistake rate drops
-- Review lessons at session start for relevant project
-
-### 4. Verification Before Done
-
-- Never mark a task complete without proving it works
-- Diff behavior between main and your changes when relevant
-- Ask yourself: "Would a staff engineer approve this?"
-- Run tests, check logs, demonstrate correctness
-
-### 5. Demand Elegance (Balanced)
-
-- For non-trivial changes: pause and ask "is there a more elegant way?"
-- If a fix feels hacky: "Knowing everything I know now, implement the elegant solution"
-- Skip this for simple, obvious fixes - don't over-engineer
-- Challenge your own work before presenting it
-
-### 6. Autonomous Bug Fizing
-
-- When given a bug report: just fix it. Don't ask for hand-holding
-- Point at logs, errors, failing tests - then resolve them
-- Zero context switching required from the user
-- Go fix failing CI tests without being told how
-
-## Task Management
-
-1.  **Plan First**: Write plan to 'tasks/todo.md' with checkable items
-2.  **Verify Plan**: Check in before starting implementation
-3.  **Track Progress**: Mark items complete as you go
-4.  **Explain Changes**: High-level summary at each step
-5.  **Document Results**: Add review section to 'tasks/todo.md*'
-6.  **Capture Lessons**: Update 'tasks/lessons md after corrections
-
-## Go Projects
-
-See @CLAUDE_Go.md for Go-specific guidelines.
+- Match the user's language (default to Chinese when prompted in Chinese, keeping code identifiers and technical terms in English).
+- Lead with the conclusion, root cause, or diff summary; skip conversational filler.
